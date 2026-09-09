@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+
+  <div class="progress">Step 1 of 3</div>
+  <h1>Create your account</h1>
+  <p class="hint">Enter your name and email to begin.</p>
+
+  <form method="POST" action="/step1">
+    <label>Full name</label>
+    <input type="text" name="name" value="<%= data.name || '' %>" required />
+
+    <label>Email</label>
+    <input type="email" name="email" value="<%= data.email || '' %>" required />
+
+    <button type="submit">Continue &rarr;</button>
+  </form>
+
+<%- include('partials/footer') %>

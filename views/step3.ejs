@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+
+  <div class="progress">Step 3 of 3</div>
+  <h1>Set a password</h1>
+  <p class="hint">For demo purposes only &mdash; this isn't hashed or stored securely, don't reuse a real password here.</p>
+
+  <form method="POST" action="/step3">
+    <label>Password</label>
+    <input type="password" name="password" required />
+
+    <button type="submit">Continue &rarr;</button>
+  </form>
+
+<%- include('partials/footer') %>

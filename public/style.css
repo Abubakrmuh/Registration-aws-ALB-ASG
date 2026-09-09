@@ -1,0 +1,67 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background: #0f1420;
+  color: #e6e9ef;
+}
+.instance-banner {
+  background: #1b2333;
+  color: #7fd1ff;
+  text-align: center;
+  padding: 10px;
+  font-size: 13px;
+  border-bottom: 1px solid #2a3550;
+}
+.container {
+  max-width: 480px;
+  margin: 60px auto;
+  padding: 32px;
+  background: #171d2b;
+  border-radius: 12px;
+  border: 1px solid #262e42;
+}
+.progress {
+  display: inline-block;
+  background: #2a3550;
+  color: #9fb4ff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+.progress.success { background: #1f4d2f; color: #7fe3a0; }
+h1 { margin: 0 0 8px; font-size: 24px; }
+.hint { color: #93a0bd; font-size: 14px; line-height: 1.5; margin-bottom: 20px; }
+label { display: block; font-size: 13px; margin: 14px 0 6px; color: #93a0bd; }
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #2a3550;
+  background: #0f1420;
+  color: #e6e9ef;
+  font-size: 15px;
+}
+button {
+  margin-top: 24px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #3b82f6;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #2f6fd6; }
+.summary { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+.summary td { padding: 8px 0; border-bottom: 1px solid #262e42; font-size: 14px; }
+.summary td:first-child { color: #93a0bd; width: 100px; }
+.link-btn {
+  display: inline-block;
+  margin-top: 20px;
+  color: #7fd1ff;
+  text-decoration: none;
+}

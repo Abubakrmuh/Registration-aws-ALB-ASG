@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+
+  <div class="progress">Step 2 of 3</div>
+  <h1>Your address</h1>
+  <p class="hint">If the instance above changed since Step 1 and this page still loaded fine, sticky sessions kept you pinned correctly. If it changed AND you got redirected back to Step 1, sticky sessions are off.</p>
+
+  <form method="POST" action="/step2">
+    <label>Street address</label>
+    <input type="text" name="address" value="<%= data.address || '' %>" required />
+
+    <label>City</label>
+    <input type="text" name="city" value="<%= data.city || '' %>" required />
+
+    <button type="submit">Continue &rarr;</button>
+  </form>
+
+<%- include('partials/footer') %>

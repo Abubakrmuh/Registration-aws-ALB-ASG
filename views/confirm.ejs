@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+  <div class="progress">Review</div>
+  <h1>Confirm your details</h1>
+
+  <table class="summary">
+    <tr><td>Name</td><td><%= step1.name %></td></tr>
+    <tr><td>Email</td><td><%= step1.email %></td></tr>
+    <tr><td>Address</td><td><%= step2.address %>, <%= step2.city %></td></tr>
+  </table>
+
+  <p class="hint">All of this data was pulled from the in-memory session on instance <strong><%= instanceIp %></strong>. If any field is blank or missing, the request landed on an instance that never saw an earlier step.</p>
+
+  <form method="POST" action="/confirm">
+    <button type="submit">Complete registration</button>
+  </form>
+
+<%- include('partials/footer') %>

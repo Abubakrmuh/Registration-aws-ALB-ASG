@@ -1,0 +1,14 @@
+{
+  "name": "sticky-session-registration-demo",
+  "version": "1.0.0",
+  "description": "Multi-step registration app for practicing ELB sticky sessions with ASG + target groups",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "ejs": "^3.1.10"
+  }
+}

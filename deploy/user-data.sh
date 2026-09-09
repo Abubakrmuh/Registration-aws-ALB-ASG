@@ -3,7 +3,7 @@
 # Paste this whole file into the Launch Template's "User data" field.
 
 # --- EDIT THIS LINE with your own GitHub repo URL before launching ---
-GITHUB_REPO="git@github.com:Abubakrmuh/Registration-aws-ALB-ASG.git"
+GITHUB_REPO="https://github.com/Abubakrmuh/Registration-aws-ALB-ASG.git"
 APP_DIR="/opt/registration-app"
 
 # Install Node.js 20 and git

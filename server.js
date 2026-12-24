@@ -12,16 +12,20 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// IMPORTANT FOR THE LAB:
-// This uses the default in-memory session store. Session data lives ONLY on
-// the instance that created it. If the load balancer sends the next request
-// to a different instance, that instance has never heard of this session,
-// and the multi-step form breaks. This is intentional -- it's what makes
-// sticky sessions necessary to observe in this demo.
+// Simple health check endpoint for the ALB target group. It comes before the
+// session code, so health checks never create sessions.
+app.get('/health', (req, res) => res.status(200).send('OK'));
+
+// Where sessions live:
+// - SESSION_TABLE not set: in this server's memory. If the load balancer sends the
+//   next request to another server, the form is lost, unless sticky sessions are on.
+// - SESSION_TABLE set: in DynamoDB. Any server can continue the form.
+const table = process.env.SESSION_TABLE;
 app.use(session({
-  secret: 'sticky-session-demo-secret-change-me',
+  store: table ? new (require('./session-store'))(table) : undefined,
+  secret: process.env.SESSION_SECRET || 'sticky-session-demo-secret-change-me',
   resave: false,
-  saveUninitialized: true,
+  saveUninitialized: !table,
   cookie: { maxAge: 1000 * 60 * 30 } // 30 minutes
 }));
 
@@ -125,8 +129,5 @@ app.get('/complete', (req, res) => {
     registeredAt: req.session.registeredAt,
   });
 });
-
-// Simple health check endpoint for the ALB target group
-app.get('/health', (req, res) => res.status(200).send('OK'));
 
 app.listen(PORT, () => console.log(`Registration demo listening on port ${PORT}`));

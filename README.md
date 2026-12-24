@@ -80,3 +80,16 @@ PORT=3000 npm start
 Visit `http://localhost:3000`. Outside of EC2, the instance-IP banner falls
 back to your machine's hostname since there's no instance metadata service
 to query.
+
+## DynamoDB sessions (this branch)
+
+Sticky sessions keep a visitor on one server, but if that server stops, the form
+is lost. With `SESSION_TABLE` set, sessions are kept in a DynamoDB table
+(`session-store.js`), so any server can continue the form and sticky sessions are
+no longer needed. Without it, the app works exactly as described above.
+
+- Test on your own computer, without an AWS account: `npm install && npm test`.
+- `deploy/cloudformation.yaml` creates everything: load balancer, Auto Scaling
+  group, DynamoDB table and a role that can only use that table. It has been
+  checked with `cfn-lint` but not yet deployed. AWS charges for the load balancer
+  and servers while they run. Delete the stack to stop the cost.
